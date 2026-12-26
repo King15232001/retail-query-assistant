@@ -1,0 +1,198 @@
+[
+  {
+    "plan": {
+      "metric": "margin",
+      "dimension": "channel",
+      "filters": {
+        "year": 2025
+      },
+      "ascending": false,
+      "limit": 20
+    },
+    "rows": [
+      [
+        "Store",
+        32.76735017260569
+      ],
+      [
+        "Website",
+        22.534572332300833
+      ],
+      [
+        "Marketplace",
+        5.170143555228735
+      ]
+    ],
+    "sql": "SELECT channel, 100.0*SUM(profit)/NULLIF(SUM(revenue),0) AS value\nFROM orders WHERE year = '2025'\nGROUP BY channel ORDER BY value DESC, channel LIMIT 20"
+  },
+  {
+    "plan": {
+      "metric": "revenue",
+      "dimension": "product",
+      "filters": {
+        "year": 2025
+      },
+      "ascending": false,
+      "limit": 5
+    },
+    "rows": [
+      [
+        "Laptop bag",
+        1728245
+      ],
+      [
+        "Weekly planner",
+        1606346
+      ],
+      [
+        "Notebook set",
+        990690
+      ],
+      [
+        "Watercolours",
+        837500
+      ],
+      [
+        "Drawing pad",
+        835114
+      ]
+    ],
+    "sql": "SELECT product, SUM(revenue) AS value\nFROM orders WHERE year = '2025'\nGROUP BY product ORDER BY value DESC, product LIMIT 5"
+  },
+  {
+    "plan": {
+      "metric": "rate",
+      "dimension": "category",
+      "filters": {
+        "year": 2025,
+        "channel": "Marketplace"
+      },
+      "ascending": false,
+      "limit": 20
+    },
+    "rows": [
+      [
+        "Bags",
+        12.406015037593985
+      ],
+      [
+        "Paper",
+        7.1018651362984215
+      ],
+      [
+        "Writing",
+        7.02576112412178
+      ],
+      [
+        "Art",
+        6.045081967213115
+      ]
+    ],
+    "sql": "SELECT category, 100.0*SUM(status='Returned')/NULLIF(SUM(status!='Cancelled'),0) AS value\nFROM orders WHERE year = '2025' AND channel = 'Marketplace'\nGROUP BY category ORDER BY value DESC, category LIMIT 20"
+  },
+  {
+    "plan": {
+      "metric": "orders",
+      "dimension": "city",
+      "filters": {
+        "year": 2024
+      },
+      "ascending": false,
+      "limit": 20
+    },
+    "rows": [
+      [
+        "Bengaluru",
+        1375
+      ],
+      [
+        "Chennai",
+        1365
+      ],
+      [
+        "Mumbai",
+        1207
+      ],
+      [
+        "Pune",
+        1188
+      ],
+      [
+        "Jaipur",
+        1087
+      ],
+      [
+        "Delhi",
+        1058
+      ],
+      [
+        "Kolkata",
+        600
+      ],
+      [
+        "Bhubaneswar",
+        581
+      ]
+    ],
+    "sql": "SELECT city, SUM(status='Kept') AS value\nFROM orders WHERE year = '2024'\nGROUP BY city ORDER BY value DESC, city LIMIT 20"
+  },
+  {
+    "plan": {
+      "metric": "profit",
+      "dimension": "product",
+      "filters": {
+        "year": 2025,
+        "region": "West"
+      },
+      "ascending": true,
+      "limit": 20
+    },
+    "rows": [
+      [
+        "Ink refill",
+        3930
+      ],
+      [
+        "Oil pastels",
+        18478
+      ],
+      [
+        "Canvas tote",
+        18998
+      ],
+      [
+        "Highlighter kit",
+        22817
+      ],
+      [
+        "Brush set",
+        23236
+      ],
+      [
+        "Fountain pen",
+        31515
+      ],
+      [
+        "Drawing pad",
+        34115
+      ],
+      [
+        "Notebook set",
+        46368
+      ],
+      [
+        "Watercolours",
+        56492
+      ],
+      [
+        "Laptop bag",
+        77247
+      ],
+      [
+        "Weekly planner",
+        83685
+      ]
+    ],
+    "sql": "SELECT product, SUM(profit) AS value\nFROM orders WHERE year = '2025' AND region = 'West'\nGROUP BY product ORDER BY value ASC, product LIMIT 20"
+  }
+]
