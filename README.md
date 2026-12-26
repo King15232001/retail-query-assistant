@@ -6,7 +6,7 @@
 
 Which product sold best? How did marketplace returns vary by category? Papertrail answers a small set of business questions over 20,263 simulated stationery orders in India. Its own seeded data includes paper goods, writing supplies, bags and art materials.
 
-**Try it.** Open index.html and select a question. Check the inferred year, filters and grouping before exporting. Expand the SQL panel to reproduce the calculation. The browser computes totals from embedded aggregates. The SQL shown in that mode is illustrative.
+**Try it.** Open index.html and select a question. Check the inferred year, filters and grouping before exporting. Use the table view to check individual groups, then copy the SQL from the results panel. Recent questions stay in the current tab until reload. The browser computes totals from embedded aggregates. The SQL shown in that mode is illustrative.
 
 ## Local modes
 
@@ -21,3 +21,5 @@ Run `python build.py`, then `node test_ui.cjs` to regenerate fixtures. Stop the 
 ## Browser check
 
 In this folder, run `npm install --no-save --package-lock=false playwright` and `node browser-check.cjs` with Google Chrome installed. Supply the published URL as an argument to test it instead of the local file.
+
+Font and icon licences are in [THIRD_PARTY.txt](THIRD_PARTY.txt).
